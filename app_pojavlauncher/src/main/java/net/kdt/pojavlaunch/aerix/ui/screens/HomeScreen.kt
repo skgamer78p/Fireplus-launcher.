@@ -213,43 +213,22 @@ fun HomeScreen(activity: FragmentActivity, navigate: (LauncherSection) -> Unit) 
         instanceSelector = { navigate(LauncherSection.INSTANCE_SELECTOR) }
     )
 
-    // "The old UI" is this dashboard, and it is a different composition rather than the same one
-    // with different padding: the utility tiles under YOUR SPACE, the active-world card, tasks and
-    // recent worlds below them, and the docked 3D skin card with its own PLAY on the right. The
-    // character stage that replaced it is the Clean skin. Reading the preference as Compose state is
-    // what makes the switch repaint the home page on the spot, with no restart.
-    if (AerixPreferences.uiStyle == AerixLauncherUiStyle.PREMIUM) {
-        val accent = AerixThemeManager.currentAccent()
-        val taskCount = PojavTaskBridge.taskCount
-        val recent = remember(instances, selected) {
-            instances.filterNot { it == selected }.take(8).ifEmpty { instances.take(8) }
-        }
-        Column(modifier = Modifier.fillMaxSize()) {
-            // The switch stays on the page in both skins, so choosing the old look is never a trap.
-            AerixUiStyleSwitch(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = AerixSpacing.mdPlus, end = AerixSpacing.mdPlus, top = AerixSpacing.xs)
-            )
-            ClassicHomeDashboard(
-                selected = selected,
-                instances = instances,
-                recent = recent,
-                count = instances.size,
-                accent = accent,
-                taskCount = taskCount,
-                actions = actions
-            )
-        }
-    } else {
-        HomeCharacterStage(
-            selected = selected,
-            actions = actions,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(start = AerixSpacing.mdPlus, end = AerixSpacing.xs, top = AerixSpacing.smPlus, bottom = AerixSpacing.smPlus)
-        )
+    // FirePlus uses the compact, practical launcher dashboard as its default home.
+    // Keep the existing Pojav-backed Play, account and instance actions intact.
+    val accent = AerixThemeManager.currentAccent()
+    val taskCount = PojavTaskBridge.taskCount
+    val recent = remember(instances, selected) {
+        instances.filterNot { it == selected }.take(8).ifEmpty { instances.take(8) }
     }
+    ClassicHomeDashboard(
+        selected = selected,
+        instances = instances,
+        recent = recent,
+        count = instances.size,
+        accent = accent,
+        taskCount = taskCount,
+        actions = actions
+    )
 }
 
 /**
