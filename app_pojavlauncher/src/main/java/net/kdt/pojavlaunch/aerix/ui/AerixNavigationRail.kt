@@ -192,52 +192,47 @@ fun AerixNavigationRail(
 
                 Spacer(Modifier.height(if (compactRail) AerixSpacing.zero else AerixSpacing.xs))
 
-                RailIconItem(R.drawable.aerix_ic_home_filled, stringResource(R.string.aerix_nav_home),
-                    selectedSection == LauncherSection.HOME, activeAccent, expandedRail, compactRail) { onNavigate(LauncherSection.HOME) }
-                RailIconItem(R.drawable.aerix_ic_client_crystal, "Aerix Client",
-                    selectedSection == LauncherSection.AERIX_CLIENT, activeAccent, expandedRail, compactRail) { onNavigate(LauncherSection.AERIX_CLIENT) }
-                RailIconItem(R.drawable.aerix_ic_add, stringResource(R.string.create_instance),
-                    selectedSection == LauncherSection.CREATE_INSTANCE, activeAccent, expandedRail, compactRail,
-                    onClick = onCreateInstance, guideKey = AerixGuideState.CREATE)
-                RailIconItem(R.drawable.aerix_ic_music_note, "Music's",
-                    selectedSection == LauncherSection.MUSICS, activeAccent, expandedRail, compactRail,
-                    onClick = { onNavigate(LauncherSection.MUSICS) })
-                RailIconItem(R.drawable.aerix_ic_sports_esports_outlined, "Servers",
-                    selectedSection == LauncherSection.SERVERS, activeAccent, expandedRail, compactRail) { onNavigate(LauncherSection.SERVERS) }
-                // Socials is not a rail entry: it opens from the Home dashboard and brings its own
-                // sidebar, so it is not listed next to the launcher's own sections.
-                RailIconItem(R.drawable.aerix_ic_public, stringResource(R.string.aerix_nav_discover),
-                    discoverSelected(selectedSection), activeAccent, expandedRail, compactRail) { onNavigate(LauncherSection.DISCOVER) }
-                RailIconItem(R.drawable.aerix_ic_rocket_launch_filled, "Our other new releases",
-                    selectedSection == LauncherSection.OTHER_RELEASES, activeAccent, expandedRail, compactRail) { onNavigate(LauncherSection.OTHER_RELEASES) }
-                RailIconItem(R.drawable.aerix_ic_archive_filled, "Our modpacks",
+                // Core FirePlus destinations only: Home, instances/versions, content, modpacks,
+                // Settings and the signed-in account. Social, music, team and promotional entries
+                // stay available only where the underlying app already exposes them.
+                RailIconItem(R.drawable.aerix_ic_home_filled, "Home",
+                    selectedSection == LauncherSection.HOME, activeAccent, expandedRail, compactRail) {
+                    onNavigate(LauncherSection.HOME)
+                }
+                RailIconItem(R.drawable.aerix_ic_videogame_asset_outlined, "Versions",
+                    selectedSection == LauncherSection.LIBRARY || selectedSection == LauncherSection.INSTANCE_SELECTOR ||
+                        selectedSection == LauncherSection.INSTANCE_EDITOR || selectedSection == LauncherSection.CONTENT,
+                    activeAccent, expandedRail, compactRail, guideKey = AerixGuideState.LIBRARY) {
+                    onNavigate(LauncherSection.LIBRARY)
+                }
+                RailIconItem(R.drawable.aerix_ic_public, "Mods & Shaders",
+                    discoverSelected(selectedSection), activeAccent, expandedRail, compactRail) {
+                    onNavigate(LauncherSection.DISCOVER)
+                }
+                RailIconItem(R.drawable.aerix_ic_archive_filled, "Modpacks",
                     selectedSection == LauncherSection.MODPACKS, activeAccent, expandedRail, compactRail,
-                    guideKey = AerixGuideState.MODPACKS) { onNavigate(LauncherSection.MODPACKS) }
-
-                HorizontalDivider(modifier = Modifier.width(28.dp).padding(vertical = AerixSpacing.xxs), color = AerixSurface.borderSoft)
-
-                // On Home these two utility destinations move to the right rail. The team entry
-                // remains here, so it is still reachable from every screen without duplicating the
-                // profile shortcut.
-                if (selectedSection != LauncherSection.HOME) {
-                    RailIconItem(R.drawable.aerix_ic_settings_filled, stringResource(R.string.aerix_nav_settings),
-                        settingsSelected(selectedSection), activeAccent, expandedRail, compactRail,
-                        onClick = { onNavigate(LauncherSection.SETTINGS) }, guideKey = AerixGuideState.SETTINGS)
+                    guideKey = AerixGuideState.MODPACKS) {
+                    onNavigate(LauncherSection.MODPACKS)
                 }
 
-                RailIconItem(R.drawable.aerix_ic_group_outlined, stringResource(R.string.aerix_nav_contribution),
-                    selectedSection == LauncherSection.CONTRIBUTION || selectedSection == LauncherSection.CONTRIBUTION_DETAIL,
-                    activeAccent, expandedRail, compactRail) { onNavigate(LauncherSection.CONTRIBUTION) }
+                HorizontalDivider(
+                    modifier = Modifier.width(28.dp).padding(vertical = AerixSpacing.xxs),
+                    color = AerixSurface.borderSoft
+                )
 
-                if (selectedSection != LauncherSection.HOME) {
-                    AccountAvatarRailButton(
-                        account = account,
-                        selected = selectedSection == LauncherSection.ACCOUNTS || selectedSection == LauncherSection.ADD_ACCOUNT || selectedSection == LauncherSection.OFFLINE_ACCOUNT,
-                        expanded = expandedRail,
-                        compact = compactRail,
-                        onClick = { onNavigate(LauncherSection.ACCOUNTS) }
-                    )
-                }
+                RailIconItem(R.drawable.aerix_ic_settings_filled, "Settings",
+                    settingsSelected(selectedSection), activeAccent, expandedRail, compactRail,
+                    onClick = { onNavigate(LauncherSection.SETTINGS) }, guideKey = AerixGuideState.SETTINGS)
+
+                AccountAvatarRailButton(
+                    account = account,
+                    selected = selectedSection == LauncherSection.ACCOUNTS ||
+                        selectedSection == LauncherSection.ADD_ACCOUNT ||
+                        selectedSection == LauncherSection.OFFLINE_ACCOUNT,
+                    expanded = expandedRail,
+                    compact = compactRail,
+                    onClick = { onNavigate(LauncherSection.ACCOUNTS) }
+                )
             }
         }
     }
