@@ -31,7 +31,7 @@ import net.kdt.pojavlaunch.aerix.bridge.AerixPreferences
 import net.kdt.pojavlaunch.aerix.theme.AerixSolidTheme
 
 object AerixSurface {
-    val canvas: Color get() = AerixSolidTheme.current()?.canvas ?: Color(0xFF07131D)
+    val canvas: Color get() = AerixSolidTheme.current()?.canvas ?: Color(0xFF080410)
 
     /**
      * Scales the alpha of a surface colour by the "Layout transparency" setting.
@@ -57,14 +57,14 @@ object AerixSurface {
     // through glass() so the renderer-tab slider can still fade every card. The solid
     // themes are matte by design, though — flat graphite fills, no transparency and no
     // translucency, matching the glass-free panels in the mockups.
-    val panel: Color get() = AerixSolidTheme.current()?.panel ?: glass(Color(0x66343839))
-    val panelRaised: Color get() = AerixSolidTheme.current()?.panelRaised ?: glass(Color(0x80515858))
-    val panelTrack: Color get() = AerixSolidTheme.current()?.panelTrack ?: glass(Color(0x604A5050))
-    val panelGlassTint: Color get() = AerixSolidTheme.current()?.panelGlassTint ?: glass(Color(0x3D596362))
-    val border: Color get() = AerixSolidTheme.current()?.border ?: Color(0x78F2F7F5)
-    val borderSoft: Color get() = AerixSolidTheme.current()?.borderSoft ?: Color(0x48F2F7F5)
-    val borderHighlight: Color get() = AerixSolidTheme.current()?.borderHighlight ?: Color(0xDDF5FFFA)
-    val glassTint: Color get() = AerixSolidTheme.current()?.glassTint ?: Color(0xFF7A8582)
+    val panel: Color get() = AerixSolidTheme.current()?.panel ?: glass(Color(0x66301A49))
+    val panelRaised: Color get() = AerixSolidTheme.current()?.panelRaised ?: glass(Color(0x80452A68))
+    val panelTrack: Color get() = AerixSolidTheme.current()?.panelTrack ?: glass(Color(0x60351D52))
+    val panelGlassTint: Color get() = AerixSolidTheme.current()?.panelGlassTint ?: glass(Color(0x3D8B35C5))
+    val border: Color get() = AerixSolidTheme.current()?.border ?: Color(0x789B55D6)
+    val borderSoft: Color get() = AerixSolidTheme.current()?.borderSoft ?: Color(0x486C3B91)
+    val borderHighlight: Color get() = AerixSolidTheme.current()?.borderHighlight ?: Color(0xDDE9D7FF)
+    val glassTint: Color get() = AerixSolidTheme.current()?.glassTint ?: Color(0xFF7136A8)
     val glassBlue: Color get() = AerixSolidTheme.current()?.silver ?: Color(0xFF91E9FF)
     val glassViolet: Color get() = AerixSolidTheme.current()?.silver ?: Color(0xFFB7A9FF)
     val glassRose: Color get() = AerixSolidTheme.current()?.silver ?: Color(0xFFF3A9D9)
@@ -73,7 +73,7 @@ object AerixSurface {
     val glassShadow = Color(0x66000610)
 
     /** Static fallback used to define the built-in Aerix palette and wallpaper presets. */
-    val accentDefault = Color(0xFF8DEFE0)
+    val accentDefault = Color(0xFF9B35FF)
 
     /** Current launcher accent; UI controls use this instead of a baked-in color. */
     val accent: Color
@@ -83,14 +83,14 @@ object AerixSurface {
     val onAction: Color
         @Composable get() = onAccent
     val accentSecondary: Color get() = AerixSolidTheme.current()?.silver ?: Color(0xFFC1B5FF)
-    val accentGlow: Color get() = AerixSolidTheme.current()?.accentGlow ?: Color(0x668DEFE0)
-    val accentContainerDefault: Color get() = AerixSolidTheme.current()?.accentContainer ?: Color(0x5539C8C1)
+    val accentGlow: Color get() = AerixSolidTheme.current()?.accentGlow ?: Color(0x669B35FF)
+    val accentContainerDefault: Color get() = AerixSolidTheme.current()?.accentContainer ?: Color(0x555F2190)
     val accentContainer: Color
         @Composable get() = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.33f)
-    val onAccentDefault: Color get() = AerixSolidTheme.current()?.onAccent ?: Color(0xFF06201D)
+    val onAccentDefault: Color get() = AerixSolidTheme.current()?.onAccent ?: Color(0xFFFFFFFF)
     val onAccent: Color
         @Composable get() = MaterialTheme.colorScheme.onPrimary
-    val onAccentContainer: Color get() = AerixSolidTheme.current()?.onAccentContainer ?: Color(0xFFBDFAF3)
+    val onAccentContainer: Color get() = AerixSolidTheme.current()?.onAccentContainer ?: Color(0xFFE9D7FF)
     val accentLight: Color get() = AerixSolidTheme.current()?.silver ?: Color(0xFF006D73)
     val lightPanel = Color(0xFFFCFEFF)
     val lightTextPrimary = Color(0xFF14212B)
